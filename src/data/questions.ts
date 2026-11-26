@@ -5,48 +5,48 @@ export const CATEGORY_META: Record<
   { label: string; description: string; color: string }
 > = {
   collaboration: {
-    label: 'Teamwork & Zusammenarbeit',
-    description: 'Zusammenhalt, Hilfsbereitschaft & offene Kommunikation',
+    label: 'Zusammenarbeit & Vertrauen',
+    description: 'Abteilungsübergreifendes Miteinander, Vertrauen & Team-Support',
     color: '#000000'
   },
   culture: {
-    label: 'Spaß & Teamkultur',
-    description: 'Freude an der Arbeit, Motivation & Wertschätzung',
+    label: 'Zufriedenheit & Transparenz',
+    description: 'Gesamtzufriedenheit, Informationsfluss & Offenheit',
     color: '#222222'
   },
   learning: {
-    label: 'Lernmöglichkeiten & I&I',
-    description: 'Inspect & Adapt, Weiterbildung & Wissensaustausch',
+    label: 'Ideen & Verbesserung',
+    description: 'Gestaltungsspielraum, Eigeninitiative & Weiterentwicklung',
     color: '#333333'
   },
   leadership: {
     label: 'Unterstützung durch Führung',
-    description: 'Rückhalt durch Führungskraft, PO und Scrum Master',
+    description: 'Rückhalt, Orientierung & Support durch die Führungskraft',
     color: '#555555'
   },
   mission: {
-    label: 'Mission & Ziele',
-    description: 'Klarheit der Sprint-Ziele und Kundennutzen',
+    label: 'Strategie & Zukunft',
+    description: 'Strategische Ausrichtung und Zukunftsfähigkeit der Abteilung',
     color: '#777777'
   },
   workload: {
-    label: 'Workload & Energie',
-    description: 'Feierabend, Koffein-Pegel und Office-Balance',
+    label: 'Workload & Balance',
+    description: 'Arbeitsbelastung und Balance',
     color: '#999999'
   },
   focus: {
-    label: 'Fokus & Output',
-    description: 'Ungestörte Deep Work und Sprint-Fortschritt',
+    label: 'Planbarkeit & Prioritäten',
+    description: 'Verlässliche Planung und Stabilität der Prioritäten',
     color: '#1a1a1a'
   },
   tech: {
-    label: 'Technologie & Qualität',
-    description: 'Tooling, Pipelines und saubere Architektur',
+    label: 'Technik, Architektur & Tooling',
+    description: 'Technische Qualität, Refactoring-Balance, Werkzeuge & Infrastruktur',
     color: '#444444'
   },
   team: {
-    label: 'Organisation & Rollen',
-    description: 'Moderation und Verantwortungsübernahme im Team',
+    label: 'Entwicklungsprozess',
+    description: 'Softwareentwicklungsprozess und Abläufe im Produktteam',
     color: '#111111'
   }
 };
@@ -54,296 +54,170 @@ export const CATEGORY_META: Record<
 export const QUESTIONS_POOL: Question[] = [
   {
     id: 1,
-    title: 'Teamwork: Wie gut hat die Zusammenarbeit und Abstimmung funktioniert?',
-    category: 'collaboration',
-    categoryLabel: 'Teamwork & Zusammenarbeit',
-    tag: 'Teamwork',
+    title: 'Wie zufrieden bist du insgesamt mit deiner aktuellen Arbeitssituation?',
+    category: 'culture',
+    categoryLabel: 'Zufriedenheit & Transparenz',
+    tag: 'Gesamtzufriedenheit',
     options: [
-      { text: 'Perfekt – nahtlose Absprachen & starker Zusammenhalt', points: 5 },
-      { text: 'Gut – produktives Miteinander ohne Reibung', points: 4 },
-      { text: 'Solide – normale Abstimmung, kleine Silos', points: 3 },
-      { text: 'Hakelig – viele Missverständnisse und Verzögerungen', points: 2 },
-      { text: 'Kritisch – Einzelkämpfer statt Teamwork', points: 1 }
+      { text: 'Sehr zufrieden – rundum motiviert & stimmige Rahmenbedingungen', points: 5 },
+      { text: 'Zufrieden – überwiegend positives Arbeitsgefühl', points: 4 },
+      { text: 'Neutral – teils zufrieden, teils Luft nach oben', points: 3 },
+      { text: 'Unzufrieden – spürbare Reibung oder Belastung im Alltag', points: 2 },
+      { text: 'Sehr unzufrieden – dringender Veränderungsbedarf', points: 1 }
     ]
   },
   {
     id: 2,
-    title: 'Spaß: Wie viel Freude und Humor hattest du bei der gemeinsamen Arbeit?',
-    category: 'culture',
-    categoryLabel: 'Spaß bei der Zusammenarbeit',
-    tag: 'Spaß & Laune',
+    title: 'Wie zufrieden bist du mit der Zusammenarbeit innerhalb der Abteilung?',
+    category: 'collaboration',
+    categoryLabel: 'Zusammenarbeit & Vertrauen',
+    tag: 'Abteilungs-Zusammenarbeit',
     options: [
-      { text: 'Großartig – viel gelacht und echte Begeisterung', points: 5 },
-      { text: 'Gut – angenehme, positive Stimmung im Team', points: 4 },
-      { text: 'Neutral – sachlich abgearbeitet', points: 3 },
-      { text: 'Wenig – spürbare Frustration oder Anspannung', points: 2 },
-      { text: 'Null – schlechte Laune und bedrückende Atmosphäre', points: 1 }
+      { text: 'Sehr zufrieden – nahtlose Abstimmung und starkes Miteinander', points: 5 },
+      { text: 'Zufrieden – konstruktive Zusammenarbeit über Teamgrenzen hinweg', points: 4 },
+      { text: 'Neutral – funktioniert im Großen und Ganzen, gelegentliche Silos', points: 3 },
+      { text: 'Unzufrieden – häufige Reibungsverluste oder Abstimmungsprobleme', points: 2 },
+      { text: 'Sehr unzufrieden – starkes Silodenken und kaum Kooperation', points: 1 }
     ]
   },
   {
     id: 3,
-    title: 'Lernmöglichkeiten: Konntest du I&I nutzen oder Neues lernen?',
-    category: 'learning',
-    categoryLabel: 'Lernmöglichkeiten',
-    tag: 'I&I / Lernen',
+    title: 'Wie zufrieden bist du mit dem gegenseitigen Vertrauen und der Unterstützung im Team?',
+    category: 'collaboration',
+    categoryLabel: 'Zusammenarbeit & Vertrauen',
+    tag: 'Vertrauen & Support',
     options: [
-      { text: 'Voll genutzt – aktiv am I&I teilgenommen & Neues gelernt', points: 5 },
-      { text: 'Gut – Zeit für Weiterbildung oder Research gehabt', points: 4 },
-      { text: 'Teilweise – kurze Recherche neben dem Tagesgeschäft', points: 3 },
-      { text: 'Kaum – Weiterbildung musste hinten anstehen', points: 2 },
-      { text: 'Gar nicht – 0% Zeit für Lernen oder I&I', points: 1 }
+      { text: 'Sehr zufrieden – hohes Vertrauen, Offenheit und sofortige Hilfsbereitschaft', points: 5 },
+      { text: 'Zufrieden – verlässlicher Rückhalt und kollegialer Umgang', points: 4 },
+      { text: 'Neutral – grundsätzlich okay, aber ausbaufähig', points: 3 },
+      { text: 'Unzufrieden – wenig Unterstützung oder zurückhaltende Kommunikation', points: 2 },
+      { text: 'Sehr unzufrieden – fehlendes Vertrauen, man fühlt sich allein gelassen', points: 1 }
     ]
   },
   {
     id: 4,
-    title: 'Führung: Fühlst du dich von Führungskraft / PO / SM unterstützt?',
-    category: 'leadership',
-    categoryLabel: 'Unterstützung durch Führung',
-    tag: 'Führung',
+    title: 'Wie zufrieden bist du mit dem Softwareentwicklungsprozess in deinem Produktteam?',
+    category: 'team',
+    categoryLabel: 'Entwicklungsprozess',
+    tag: 'Dev-Prozess',
     options: [
-      { text: 'Erstklassig – maximaler Rückhalt, Vertrauen & schnelle Hilfe', points: 5 },
-      { text: 'Gut – verlässliche Unterstützung bei Bedarf', points: 4 },
-      { text: 'Neutral – wie gewohnt, weder positiv noch negativ', points: 3 },
-      { text: 'Schwach – wenig Gehör oder zeitraubende Bürokratie', points: 2 },
-      { text: 'Fehlend – keine Unterstützung bei Hindernissen', points: 1 }
+      { text: 'Sehr zufrieden – klare, schlanke Abläufe, die echten Flow ermöglichen', points: 5 },
+      { text: 'Zufrieden – gut eingespielter Prozess mit kleinen Verbesserungsmöglichkeiten', points: 4 },
+      { text: 'Neutral – Prozess funktioniert, hat aber spürbaren Overhead', points: 3 },
+      { text: 'Unzufrieden – umständliche Abläufe bremsen die Umsetzung', points: 2 },
+      { text: 'Sehr unzufrieden – unklare oder stark blockierende Prozesse', points: 1 }
     ]
   },
   {
     id: 5,
-    title: 'Mission & Ziele: Sind die Sprint-Ziele und Prioritäten für dich glasklar?',
-    category: 'mission',
-    categoryLabel: 'Mission & Ziele',
-    tag: 'Mission & Ziele',
+    title: 'Wie zufrieden bist du mit der Qualität der technischen Lösungen und Softwarearchitektur in deinem Produktteam?',
+    category: 'tech',
+    categoryLabel: 'Technik, Architektur & Tooling',
+    tag: 'Architektur & Qualität',
     options: [
-      { text: 'Glasklar – jeder weiß genau, worauf es ankommt', points: 5 },
-      { text: 'Klar – gute Orientierung und verständliche Prioritäten', points: 4 },
-      { text: 'Größtenteils – ein paar Details waren offen', points: 3 },
-      { text: 'Diffus – ständige Prio-Wechsel und Unruhe', points: 2 },
-      { text: 'Völlig unklar – kein roter Faden erkennbar', points: 1 }
+      { text: 'Sehr zufrieden – saubere, wartbare und zukunftssichere Architektur', points: 5 },
+      { text: 'Zufrieden – solide technische Qualität mit überschaubaren Schulden', points: 4 },
+      { text: 'Neutral – funktioniert, aber spürbare technische Altlasten', points: 3 },
+      { text: 'Unzufrieden – wachsende Tech-Debts erschweren Änderungen', points: 2 },
+      { text: 'Sehr unzufrieden – fragile Lösungen bremsen die Entwicklung massiv', points: 1 }
     ]
   },
   {
     id: 6,
-    title: 'Moderator nächste Woche: Wie gerne würdest du die Teamrunde leiten?',
-    category: 'team',
-    categoryLabel: 'Team & Moderation',
-    tag: 'Moderation',
+    title: 'Wie zufrieden bist du mit dem Verhältnis zwischen Feature-Entwicklung und technischer Verbesserung in deinem Produktteam?',
+    category: 'tech',
+    categoryLabel: 'Technik, Architektur & Tooling',
+    tag: 'Features vs. Tech-Debt',
     options: [
-      { text: 'Sehr gerne – ich übernehme freiwillig!', points: 5 },
-      { text: 'Gerne, wenn sich sonst niemand meldet', points: 4 },
-      { text: 'Neutral – wenn die Reihe an mir ist', points: 3 },
-      { text: 'Eher ungern nächste Woche', points: 2 },
-      { text: 'Bitte auf keinen Fall!', points: 1 }
+      { text: 'Sehr zufrieden – ideale Balance zwischen neuen Features und Refactoring/Qualität', points: 5 },
+      { text: 'Zufrieden – technischer Pflege wird meist ausreichend Raum gegeben', points: 4 },
+      { text: 'Neutral – Features dominieren leicht, Wartung kommt manchmal zu kurz', points: 3 },
+      { text: 'Unzufrieden – kaum Zeit für technische Verbesserungen oder Schuldenabbau', points: 2 },
+      { text: 'Sehr unzufrieden – reiner Feature-Druck auf Kosten der Systemstabilität', points: 1 }
     ]
   },
   {
     id: 7,
-    title: 'Kaffee-Konsum: Wie viele Tassen hast du im Schnitt pro Tag gebraucht?',
-    category: 'workload',
-    categoryLabel: 'Workload & Energie',
-    tag: 'Koffein',
+    title: 'Wie zufrieden bist du mit der Planbarkeit deiner Arbeit und der Stabilität unserer Prioritäten?',
+    category: 'focus',
+    categoryLabel: 'Planbarkeit & Prioritäten',
+    tag: 'Planbarkeit & Prios',
     options: [
-      { text: '0–1 Tassen (Entspannt / kaum Koffein nötig)', points: 5 },
-      { text: '2–3 Tassen (Normaler Standard-Modus)', points: 4 },
-      { text: '4–5 Tassen (Erhöhter Bedarf / spürbarer Druck)', points: 3 },
-      { text: '6–7 Tassen (Hoher Puls / Koffein als Treibstoff)', points: 2 },
-      { text: '8+ Tassen (Dauer-Infusion nötig)', points: 1 }
+      { text: 'Sehr zufrieden – verlässliche Planung und klare, stabile Prioritäten', points: 5 },
+      { text: 'Zufrieden – meist gute Planbarkeit mit seltenen, begründeten Anpassungen', points: 4 },
+      { text: 'Neutral – gelegentliche Umplanungen stören den Fokus', points: 3 },
+      { text: 'Unzufrieden – häufige Prioritätenwechsel erschweren fokussiertes Arbeiten', points: 2 },
+      { text: 'Sehr unzufrieden – ständiges Ad-hoc-Umsteuern, kaum Planbarkeit', points: 1 }
     ]
   },
   {
     id: 8,
-    title: 'Motivation: Wie viel Lust hattest du heute auf die Teamrunde?',
-    category: 'culture',
-    categoryLabel: 'Spaß bei der Zusammenarbeit',
-    tag: 'Teamrunde',
+    title: 'Wie zufrieden bist du mit unseren Entwicklungswerkzeugen und unserer Infrastruktur (gesamt nicht produktspezifisch)?',
+    category: 'tech',
+    categoryLabel: 'Technik, Architektur & Tooling',
+    tag: 'Tooling & Infrastruktur',
     options: [
-      { text: 'Sehr hoch – freue mich auf den offenen Austausch', points: 5 },
-      { text: 'Gut motiviert dabei', points: 4 },
-      { text: 'Neutral – gehört halt zur Routine', points: 3 },
-      { text: 'Eher gering – viel anderes auf dem Tisch', points: 2 },
-      { text: 'Null Bock – hätte eine Mail sein können', points: 1 }
+      { text: 'Sehr zufrieden – moderne, schnelle und äußerst zuverlässige Tools & Infra', points: 5 },
+      { text: 'Zufrieden – alles läuft stabil mit nur minimalen Reibungspunkten', points: 4 },
+      { text: 'Neutral – zweckmäßig, aber an einigen Stellen langsam oder umständlich', points: 3 },
+      { text: 'Unzufrieden – häufige Tool-Probleme oder langsame Pipelines kosten Zeit', points: 2 },
+      { text: 'Sehr unzufrieden – Infrastruktur und Werkzeuge blockieren regelmäßig', points: 1 }
     ]
   },
   {
     id: 9,
-    title: 'Präsenz: Wie war deine Aufteilung Office vs. Home Office?',
-    category: 'workload',
-    categoryLabel: 'Workload & Balance',
-    tag: 'Office / HO',
+    title: 'Wie zufrieden bist du mit dem Informationsfluss und der Transparenz innerhalb der Abteilung?',
+    category: 'culture',
+    categoryLabel: 'Zufriedenheit & Transparenz',
+    tag: 'Transparenz & Infos',
     options: [
-      { text: 'Perfekte Balance (ideale Tage vor Ort & HO)', points: 5 },
-      { text: 'Guter Mix mit wertvollem Team-Austausch', points: 4 },
-      { text: 'Ausgeglichen (ca. 50 / 50)', points: 3 },
-      { text: 'Suboptimal – wenig direkter Kontakt zum Team', points: 2 },
-      { text: 'Ungünstig – Verhältnis passte diese Woche gar nicht', points: 1 }
+      { text: 'Sehr zufrieden – relevante Infos und Entscheidungen werden offen und zeitnah geteilt', points: 5 },
+      { text: 'Zufrieden – guter Überblick über Themen und Hintergründe', points: 4 },
+      { text: 'Neutral – wichtige Infos kommen an, manchmal aber verspätet', points: 3 },
+      { text: 'Unzufrieden – oft unklar, was in anderen Bereichen entschieden wird', points: 2 },
+      { text: 'Sehr unzufrieden – fehlende Transparenz und Intransparenz bei Entscheidungen', points: 1 }
     ]
   },
   {
     id: 10,
-    title: 'Spätester Feierabend: Was war deine längste Arbeitszeit diese Woche?',
-    category: 'workload',
-    categoryLabel: 'Workload & Zeit',
-    tag: 'Arbeitszeit',
+    title: 'Wie zufrieden bist du mit der Unterstützung durch deine Führungskraft?',
+    category: 'leadership',
+    categoryLabel: 'Unterstützung durch Führung',
+    tag: 'Führungskraft',
     options: [
-      { text: 'Vor 16:30 Uhr (Pünktlicher, entspannter Feierabend)', points: 5 },
-      { text: '16:30 – 17:30 Uhr (Reguläre Dienstzeit)', points: 4 },
-      { text: '17:30 – 18:30 Uhr (Etwas länger geblieben)', points: 3 },
-      { text: '18:30 – 20:00 Uhr (Später Abend / Überstunden)', points: 2 },
-      { text: 'Nach 20:00 Uhr (Nachtschicht / Crunch-Modus)', points: 1 }
+      { text: 'Sehr zufrieden – starker Rückhalt, offenes Ohr und schnelle Hilfe bei Blockern', points: 5 },
+      { text: 'Zufrieden – verlässliche Unterstützung und konstruktiver Austausch', points: 4 },
+      { text: 'Neutral – Unterstützung ist grundsätzlich da, könnte aber gezielter sein', points: 3 },
+      { text: 'Unzufrieden – wenig Rückhalt oder späte Reaktionen auf Anliegen', points: 2 },
+      { text: 'Sehr unzufrieden – fehlende Unterstützung bei Problemen und Entscheidungen', points: 1 }
     ]
   },
   {
     id: 11,
-    title: 'Sprint-Punkte: Wie viele Punkte würdest du dir für die Woche geben?',
-    category: 'focus',
-    categoryLabel: 'Fokus & Output',
-    tag: 'Sprint-Punkte',
+    title: 'Wie zufrieden bist du mit deinen Möglichkeiten, eigene Ideen einzubringen und Dinge zu verbessern?',
+    category: 'learning',
+    categoryLabel: 'Ideen & Verbesserung',
+    tag: 'Ideen & Mitgestaltung',
     options: [
-      { text: '10+ Punkte (Viel geschafft & sauber geliefert)', points: 5 },
-      { text: '7–9 Punkte (Guter, solider Wochen-Output)', points: 4 },
-      { text: '4–6 Punkte (Normaler Wochendurchschnitt)', points: 3 },
-      { text: '1–3 Punkte (Viel blockiert / wenig Durchsatz)', points: 2 },
-      { text: '0 Punkte (Nur Brände gelöscht & blockiert gewesen)', points: 1 }
+      { text: 'Sehr zufrieden – Ideen werden aktiv gewünscht, gehört und umgesetzt', points: 5 },
+      { text: 'Zufrieden – guter Spielraum für eigene Vorschläge und Verbesserungen', points: 4 },
+      { text: 'Neutral – Vorschläge sind möglich, versanden aber gelegentlich', points: 3 },
+      { text: 'Unzufrieden – wenig Gehör oder kaum Zeit, Verbesserungen anzustoßen', points: 2 },
+      { text: 'Sehr unzufrieden – starre Vorgaben ohne echten Gestaltungsspielraum', points: 1 }
     ]
   },
   {
     id: 12,
-    title: 'Deep Work: Wie viel ungestörte Fokuszeit hattest du zum Arbeiten?',
-    category: 'focus',
-    categoryLabel: 'Fokus & Output',
-    tag: 'Deep Work',
-    options: [
-      { text: '>70% Fokuszeit – wunderbare Konzentrationsphasen', points: 5 },
-      { text: '50–70% – solide Arbeitsblöcke ohne Störung', points: 4 },
-      { text: '30–50% – oft durch Pings und Meetings zerrissen', points: 3 },
-      { text: '15–30% – ständige Unterbrechungen', points: 2 },
-      { text: '<15% – reines Meeting-Pingpong und Dauerkonflikte', points: 1 }
-    ]
-  },
-  {
-    id: 13,
-    title: 'Tooling & IT: Wie stabil liefen Pipelines, Repos und Dev-Umgebung?',
-    category: 'tech',
-    categoryLabel: 'Technologie & Qualität',
-    tag: 'Tooling & CI/CD',
-    options: [
-      { text: 'Absolut stabil – alles lief schnell und zuverlässig', points: 5 },
-      { text: 'Gut – nur minimale, unkritische Verzögerungen', points: 4 },
-      { text: 'Akzeptabel – kleinere Ausfälle oder langsame Builds', points: 3 },
-      { text: 'Nervig – häufige Pipeline-Hänger und Tool-Probleme', points: 2 },
-      { text: 'Katastrophe – stundenlang durch Infrastruktur blockiert', points: 1 }
-    ]
-  },
-  {
-    id: 14,
-    title: 'Wertschätzung: Hast du ehrliches Feedback oder Anerkennung erlebt?',
-    category: 'culture',
-    categoryLabel: 'Spaß bei der Zusammenarbeit',
-    tag: 'Anerkennung',
-    options: [
-      { text: 'Sehr viel – tolle Kudos und spürbare Wertschätzung', points: 5 },
-      { text: 'Ja – positives Feedback für die geleistete Arbeit', points: 4 },
-      { text: 'Normal – weder Lob noch Tadel', points: 3 },
-      { text: 'Wenig – Arbeit wird als selbstverständlich hingenommen', points: 2 },
-      { text: 'Gar keine – man fühlt sich unsichtbar', points: 1 }
-    ]
-  },
-  {
-    id: 15,
-    title: 'Fehlerkultur: Konntest du Probleme oder Fehler offen ansprechen?',
-    category: 'collaboration',
-    categoryLabel: 'Teamwork & Zusammenarbeit',
-    tag: 'Fehlerkultur',
-    options: [
-      { text: '100% – absolute psychologische Sicherheit im Team', points: 5 },
-      { text: 'Offen – konstruktiver Umgang mit Fehlern', points: 4 },
-      { text: 'Bedingt – hängt vom jeweiligen Gegenüber ab', points: 3 },
-      { text: 'Eher gehemmt – man überlegt zweimal vor Wortmeldung', points: 2 },
-      { text: 'Schlecht – Schuldzuweisungen und Vorwürfe', points: 1 }
-    ]
-  },
-  {
-    id: 16,
-    title: 'Regeneration: Konntest du nach der Arbeit wirklich abschalten?',
-    category: 'workload',
-    categoryLabel: 'Workload & Balance',
-    tag: 'Abschalten',
-    options: [
-      { text: 'Perfekt – Akku voll, Kopf völlig frei am Feierabend', points: 5 },
-      { text: 'Gut – konnte mich schnell entspannen', points: 4 },
-      { text: 'Mäßig – Gedanken kreisten noch etwas um Tickets', points: 3 },
-      { text: 'Schlecht – schlecht geschlafen oder am Abend gegrübelt', points: 2 },
-      { text: 'Überhaupt nicht – Dauerstress und Reizüberflutung', points: 1 }
-    ]
-  },
-  {
-    id: 17,
-    title: 'Entscheidungen: Wurden offene Fachfragen schnell & pragmatisch geklärt?',
-    category: 'leadership',
-    categoryLabel: 'Unterstützung durch Führung',
-    tag: 'Entscheidungen',
-    options: [
-      { text: 'Sofort – mutige, pragmatische Entscheidungen ohne Verzögerung', points: 5 },
-      { text: 'Zügig – offene Punkte wurden schnell ausgeräumt', points: 4 },
-      { text: 'Normal – mit etwas Abstimmungsaufwand verbunden', points: 3 },
-      { text: 'Zäh – lange Schleifen und unklare Zuständigkeiten', points: 2 },
-      { text: 'Blockiert – Endlos-Diskussionen ohne greifbares Ergebnis', points: 1 }
-    ]
-  },
-  {
-    id: 18,
-    title: 'Code-Qualität: Wie zufrieden bist du mit Architektur & Code-Basis?',
-    category: 'tech',
-    categoryLabel: 'Technologie & Qualität',
-    tag: 'Code-Qualität',
-    options: [
-      { text: 'Top – sauberer, testbarer Code und zukunftsfähiges Design', points: 5 },
-      { text: 'Gut – ordentliche Qualität bei überschaubaren Schulden', points: 4 },
-      { text: 'Mittelmaß – funktioniert, aber einige Altlasten', points: 3 },
-      { text: 'Kritisch – zunehmende Tech-Debts und fragile Stellen', points: 2 },
-      { text: 'Albtraum – Spaghetti-Code bremst jede Neuentwicklung', points: 1 }
-    ]
-  },
-  {
-    id: 19,
-    title: 'Kundennutzen: Hattest du das Gefühl, echten Mehrwert zu schaffen?',
+    title: 'Wie zufrieden bist du mit der strategischen Ausrichtung und Zukunftsfähigkeit unserer Abteilung?',
     category: 'mission',
-    categoryLabel: 'Mission & Ziele',
-    tag: 'Kunden-Impact',
+    categoryLabel: 'Strategie & Zukunft',
+    tag: 'Strategie & Zukunft',
     options: [
-      { text: 'Stark spürbar – sichtbarer Nutzen für Team und Nutzer', points: 5 },
-      { text: 'Guter Mehrwert – Fortschritt auf der Roadmap geliefert', points: 4 },
-      { text: 'Teilweise – viele interne Tasks ohne direkten Bezug', points: 3 },
-      { text: 'Gering – viel Formalismus und wenig spürbarer Output', points: 2 },
-      { text: 'Null – reine Scheinaktivität ohne wirklichen Zweck', points: 1 }
-    ]
-  },
-  {
-    id: 20,
-    title: 'Hilfsbereitschaft: Stand dir jemand zur Seite, wenn du Hilfe brauchtest?',
-    category: 'collaboration',
-    categoryLabel: 'Teamwork & Zusammenarbeit',
-    tag: 'Hilfsbereitschaft',
-    options: [
-      { text: 'Sofort – jemand war direkt zur Stelle (z.B. Pair-Programming)', points: 5 },
-      { text: 'Schnell – innerhalb kürzester Zeit Hilfe bekommen', points: 4 },
-      { text: 'Nach Wartezeit – Unterstützung kam mit Verzögerung', points: 3 },
-      { text: 'Mühsam – man musste mehrfach nachhaken', points: 2 },
-      { text: 'Allein gelassen – niemand fühlte sich zuständig', points: 1 }
-    ]
-  },
-  {
-    id: 21,
-    title: 'Wie viel % deiner Arbeitszeit investierst du aktuell für Softwareentwicklung, Qualitätssicherung & Architektur in deinem Produkt?',
-    category: 'tech',
-    categoryLabel: 'Technologie & Qualität',
-    tag: 'Dev & Architektur',
-    options: [
-      { text: '>70% – überwiegender Fokus auf Code, Tests & Architektur', points: 5 },
-      { text: '50–70% – solide Mehrheit für Entwicklung & Qualität', points: 4 },
-      { text: '30–50% – ausgewogene Zeitverteilung (Dev vs. Organisation/Meetings)', points: 3 },
-      { text: '15–30% – viel administrativer Overhead & zeitraubende Abstimmungen', points: 2 },
-      { text: '<15% – kaum Zeit für Softwareentwicklung, QA oder Architektur', points: 1 }
+      { text: 'Sehr zufrieden – klare Vision, überzeugende Richtung und starke Zukunftsperspektive', points: 5 },
+      { text: 'Zufrieden – nachvollziehbare Strategie und gute Weiterentwicklung', points: 4 },
+      { text: 'Neutral – grobe Richtung erkennbar, einige Fragen zur Langfristigkeit offen', points: 3 },
+      { text: 'Unzufrieden – strategische Ausrichtung wirkt unklar oder wenig zukunftssicher', points: 2 },
+      { text: 'Sehr unzufrieden – kein erkennbarer Kurs oder fehlende Zukunftsperspektive', points: 1 }
     ]
   }
 ];
@@ -353,14 +227,8 @@ export const getQuestionById = (id: number): Question | undefined => {
 };
 
 /**
- * Returns a randomized subset of N unique questions from the pool.
- * Uses Fisher-Yates shuffle to ensure true randomness.
+ * Returns the fixed catalog of questions in consistent order for every participant.
  */
-export const getRandomQuestions = (count = 8): Question[] => {
-  const pool = [...QUESTIONS_POOL];
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-  return pool.slice(0, Math.min(count, pool.length));
+export const getFixedQuestions = (): Question[] => {
+  return [...QUESTIONS_POOL];
 };

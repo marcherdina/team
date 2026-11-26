@@ -16,7 +16,7 @@ import {
   Check
 } from 'lucide-react';
 import { Question, CustomQuestionVote } from '../types';
-import { QUESTIONS_POOL, getRandomQuestions } from '../data/questions';
+import { QUESTIONS_POOL, getFixedQuestions } from '../data/questions';
 import {
   generateSecretId,
   deriveSecretIdFromInitials,
@@ -39,8 +39,7 @@ export const CheckInFlow: React.FC<CheckInFlowProps> = ({
   const [step, setStep] = useState<'intro' | 'questions' | 'custom' | 'result'>('intro');
   const [secretId, setSecretId] = useState<string>('');
   const [initials, setInitials] = useState<string>('');
-  const [questionMode, setQuestionMode] = useState<'random8' | 'all'>('random8');
-  const [selectedQuestions, setSelectedQuestions] = useState<Question[]>([]);
+  const [selectedQuestions, setSelectedQuestions] = useState<Question[]>(() => getFixedQuestions());
   const [currentIdx, setCurrentIdx] = useState<number>(0);
   const [answers, setAnswers] = useState<Record<number, number>>({}); // questionId -> points (1-5)
   
@@ -61,21 +60,17 @@ export const CheckInFlow: React.FC<CheckInFlowProps> = ({
     customQuestion?: CustomQuestionVote;
   } | null>(null);
 
-  // Initialize Secret ID and Questions on mount
+  // Initialize Secret ID and Fixed Questions on mount
   useEffect(() => {
-    initNewSession(questionMode);
+    initNewSession();
   }, []);
 
-  const initNewSession = (mode: 'random8' | 'all' = questionMode) => {
+  const initNewSession = () => {
     const newId = generateSecretId();
     setSecretId(newId);
 
-    // Truly randomized selection of 8 questions from the pool of 20 questions
-    const selected = mode === 'random8'
-      ? getRandomQuestions(8)
-      : [...QUESTIONS_POOL];
-
-    setSelectedQuestions(selected);
+    // Fixed set of 12 questions in identical order for every participant
+    setSelectedQuestions(getFixedQuestions());
     setCurrentIdx(0);
     setAnswers({});
     setCustomPoints(null);
@@ -188,55 +183,9 @@ export const CheckInFlow: React.FC<CheckInFlowProps> = ({
               Wochen-Check-In
             </h1>
             <p className="text-xs text-[#666] mt-1 tracking-wide">
-              {selectedQuestions.length} Fragen mit fester ID-Zuordnung • 100% anonym
+              {QUESTIONS_POOL.length} feste Fragen in einheitlicher Reihenfolge • 100% anonym
             </p>
           </div>
-
-          {/* Mode Switch: Random 8 vs All 20 */}
-          <div className="mb-6 p-1 bg-[#f5f5f5] border border-[#e5e5e5] flex gap-1">
-            <button
-              onClick={() => {
-                setQuestionMode('random8');
-                initNewSession('random8');
-              }}
-              className={`flex-1 py-2 text-[11px] uppercase tracking-wider font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                questionMode === 'random8'
-                  ? 'bg-white text-black shadow-xs border border-[#e0e0e0]'
-                  : 'text-[#666] hover:text-black'
-              }`}
-            >
-              <Sparkles className="w-3 h-3 text-black" />
-              <span>8 Zufällige Fragen</span>
-            </button>
-            <button
-              onClick={() => {
-                setQuestionMode('all');
-                initNewSession('all');
-              }}
-              className={`flex-1 py-2 text-[11px] uppercase tracking-wider font-bold transition-all cursor-pointer ${
-                questionMode === 'all'
-                  ? 'bg-white text-black shadow-xs border border-[#e0e0e0]'
-                  : 'text-[#666] hover:text-black'
-              }`}
-            >
-              Vollständig (Alle {QUESTIONS_POOL.length} Fragen)
-            </button>
-          </div>
-
-          {questionMode === 'random8' && (
-            <div className="mb-4 flex items-center justify-between text-[11px] text-[#666] font-mono px-1">
-              <span>8 Fragen zufällig aus dem Pool von {QUESTIONS_POOL.length} Fragen gewählt</span>
-              <button
-                type="button"
-                onClick={() => initNewSession('random8')}
-                className="flex items-center gap-1 text-[10px] uppercase font-bold text-black hover:text-[#555] transition-colors cursor-pointer"
-                title="8 neue Fragen aus dem Pool zufällig zusammenstellen"
-              >
-                <RotateCcw className="w-2.5 h-2.5 text-black" />
-                <span>Fragen neu mischen</span>
-              </button>
-            </div>
-          )}
 
           {/* Namenskürzel (Initials) & Public vs Private ID Concept */}
           <div className="bg-[#f9f9f9] border border-[#e5e5e5] p-5 my-6">
@@ -817,7 +766,7 @@ export const CheckInFlow: React.FC<CheckInFlowProps> = ({
 
             <button
               id="restart-checkin-btn"
-              onClick={() => initNewSession(questionMode)}
+              onClick={() => initNewSession()}
               className="py-3.5 px-5 border border-black text-xs uppercase tracking-widest font-bold text-black hover:bg-[#f9f9f9] cursor-pointer transition-all"
             >
               Neu

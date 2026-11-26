@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ShieldCheck, X, Cpu, Lock, Sparkles, CheckCircle2 } from 'lucide-react';
 import { WeekFactors } from '../utils/algorithm';
+import { QUESTIONS_POOL } from '../data/questions';
 
 interface AlgorithmModalProps {
   isOpen: boolean;
@@ -60,9 +61,9 @@ export const AlgorithmModal: React.FC<AlgorithmModalProps> = ({
                 Diese Web-App benötigt weder eine Datenbank noch ein Backend. Keine IP-Adressen, keine Cookies, keine Benutzerkonten. Alle Berechnungen finden ausschließlich im Browser des Nutzers statt.
               </p>
               <div className="pt-2 border-t border-[#e5e5e5]">
-                <strong className="text-black text-xs font-bold block mb-0.5">Dynamische Fragen-Auswahl & Anti-Trace Reihenfolge-Mischung:</strong>
+                <strong className="text-black text-xs font-bold block mb-0.5">Einheitlicher Fragenkatalog & Anti-Trace Reihenfolge-Mischung:</strong>
                 <p className="text-xs text-[#666] leading-relaxed">
-                  Beim Check-In werden 8 Fragen stets echt zufällig (Fisher-Yates) aus dem gesamten Fragen-Pool gezogen – kein Durchlauf gleicht dem vorherigen. Beim Importieren im Team-Dashboard werden alle Stimmen zudem sofort und dauerhaft deterministisch durchgemischt, sodass die angezeigten Kacheln zu keinem Zeitpunkt in der Reihenfolge des Hinzufügens stehen. Vor Erreichen von 5 unterschiedlichen Codes sind alle IDs und Werte vollständig maskiert.
+                  Beim Check-In beantwortet jeder Teilnehmende dieselben {QUESTIONS_POOL.length} festen Fragen in identischer Reihenfolge. Beim Importieren im Team-Dashboard werden alle Stimmen sofort und dauerhaft deterministisch durchgemischt, sodass die angezeigten Kacheln zu keinem Zeitpunkt in der Reihenfolge des Hinzufügens stehen. Vor Erreichen von 5 unterschiedlichen Codes sind alle IDs und Werte vollständig maskiert.
                 </p>
               </div>
             </div>

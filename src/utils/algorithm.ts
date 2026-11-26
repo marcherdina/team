@@ -626,14 +626,18 @@ export function generateSampleTeamSubmissions(weekFactors = getCurrentWeekFactor
     {
       id: 'R824',
       answers: [
-        { questionId: 1, points: 5 }, // Teamwork
-        { questionId: 2, points: 4 }, // Spaß
-        { questionId: 3, points: 5 }, // Lernmöglichkeiten
-        { questionId: 4, points: 4 }, // Führung
-        { questionId: 5, points: 5 }, // Mission
-        { questionId: 6, points: 5 }, // Moderation
-        { questionId: 7, points: 4 }, // Kaffee
-        { questionId: 10, points: 4 } // Feierabend
+        { questionId: 1, points: 5 },
+        { questionId: 2, points: 4 },
+        { questionId: 3, points: 5 },
+        { questionId: 4, points: 4 },
+        { questionId: 5, points: 5 },
+        { questionId: 6, points: 4 },
+        { questionId: 7, points: 4 },
+        { questionId: 8, points: 5 },
+        { questionId: 9, points: 4 },
+        { questionId: 10, points: 5 },
+        { questionId: 11, points: 5 },
+        { questionId: 12, points: 4 }
       ],
       custom: { points: 5, comment: 'Top-Sprint' }
     },
@@ -646,7 +650,12 @@ export function generateSampleTeamSubmissions(weekFactors = getCurrentWeekFactor
         { questionId: 4, points: 4 },
         { questionId: 5, points: 4 },
         { questionId: 6, points: 3 },
-        { questionId: 8, points: 4 }
+        { questionId: 7, points: 4 },
+        { questionId: 8, points: 4 },
+        { questionId: 9, points: 3 },
+        { questionId: 10, points: 4 },
+        { questionId: 11, points: 4 },
+        { questionId: 12, points: 4 }
       ],
       custom: { points: 4, comment: 'Stabil' }
     },
@@ -655,11 +664,16 @@ export function generateSampleTeamSubmissions(weekFactors = getCurrentWeekFactor
       answers: [
         { questionId: 1, points: 3 },
         { questionId: 2, points: 3 },
-        { questionId: 3, points: 2 },
+        { questionId: 3, points: 4 },
         { questionId: 4, points: 3 },
+        { questionId: 5, points: 3 },
         { questionId: 6, points: 2 },
         { questionId: 7, points: 2 },
-        { questionId: 10, points: 2 }
+        { questionId: 8, points: 3 },
+        { questionId: 9, points: 2 },
+        { questionId: 10, points: 3 },
+        { questionId: 11, points: 3 },
+        { questionId: 12, points: 3 }
       ],
       custom: { points: 2, comment: 'Viel Druck' }
     },
@@ -668,11 +682,16 @@ export function generateSampleTeamSubmissions(weekFactors = getCurrentWeekFactor
       answers: [
         { questionId: 1, points: 5 },
         { questionId: 2, points: 5 },
-        { questionId: 4, points: 5 },
-        { questionId: 5, points: 5 },
+        { questionId: 3, points: 5 },
+        { questionId: 4, points: 4 },
+        { questionId: 5, points: 4 },
         { questionId: 6, points: 4 },
+        { questionId: 7, points: 4 },
+        { questionId: 8, points: 4 },
+        { questionId: 9, points: 5 },
+        { questionId: 10, points: 5 },
         { questionId: 11, points: 5 },
-        { questionId: 14, points: 5 }
+        { questionId: 12, points: 5 }
       ],
       custom: { points: 5, comment: 'Mega Team' }
     },
@@ -680,12 +699,17 @@ export function generateSampleTeamSubmissions(weekFactors = getCurrentWeekFactor
       id: 'TT42',
       answers: [
         { questionId: 1, points: 3 },
-        { questionId: 2, points: 2 },
-        { questionId: 3, points: 2 },
-        { questionId: 6, points: 1 },
-        { questionId: 7, points: 1 },
-        { questionId: 10, points: 2 },
-        { questionId: 13, points: 2 }
+        { questionId: 2, points: 3 },
+        { questionId: 3, points: 3 },
+        { questionId: 4, points: 2 },
+        { questionId: 5, points: 2 },
+        { questionId: 6, points: 2 },
+        { questionId: 7, points: 2 },
+        { questionId: 8, points: 2 },
+        { questionId: 9, points: 2 },
+        { questionId: 10, points: 3 },
+        { questionId: 11, points: 3 },
+        { questionId: 12, points: 3 }
       ],
       custom: { points: 2, comment: 'Müde' }
     },
@@ -693,12 +717,17 @@ export function generateSampleTeamSubmissions(weekFactors = getCurrentWeekFactor
       id: 'E491',
       answers: [
         { questionId: 1, points: 2 },
-        { questionId: 2, points: 1 },
+        { questionId: 2, points: 2 },
+        { questionId: 3, points: 3 },
         { questionId: 4, points: 2 },
         { questionId: 5, points: 2 },
         { questionId: 6, points: 1 },
-        { questionId: 10, points: 1 },
-        { questionId: 13, points: 1 }
+        { questionId: 7, points: 1 },
+        { questionId: 8, points: 2 },
+        { questionId: 9, points: 2 },
+        { questionId: 10, points: 3 },
+        { questionId: 11, points: 2 },
+        { questionId: 12, points: 2 }
       ]
       // No custom question
     },
@@ -707,10 +736,15 @@ export function generateSampleTeamSubmissions(weekFactors = getCurrentWeekFactor
       answers: [
         { questionId: 1, points: 4 },
         { questionId: 2, points: 5 },
-        { questionId: 3, points: 4 },
+        { questionId: 3, points: 5 },
         { questionId: 4, points: 4 },
-        { questionId: 5, points: 5 },
-        { questionId: 9, points: 5 },
+        { questionId: 5, points: 4 },
+        { questionId: 6, points: 3 },
+        { questionId: 7, points: 4 },
+        { questionId: 8, points: 4 },
+        { questionId: 9, points: 4 },
+        { questionId: 10, points: 4 },
+        { questionId: 11, points: 5 },
         { questionId: 12, points: 4 }
       ],
       custom: { points: 4, comment: 'Klasse Mix' }
@@ -720,11 +754,16 @@ export function generateSampleTeamSubmissions(weekFactors = getCurrentWeekFactor
       answers: [
         { questionId: 1, points: 4 },
         { questionId: 2, points: 3 },
-        { questionId: 3, points: 3 },
-        { questionId: 6, points: 2 },
+        { questionId: 3, points: 4 },
+        { questionId: 4, points: 3 },
+        { questionId: 5, points: 4 },
+        { questionId: 6, points: 3 },
         { questionId: 7, points: 3 },
         { questionId: 8, points: 3 },
-        { questionId: 15, points: 4 }
+        { questionId: 9, points: 3 },
+        { questionId: 10, points: 4 },
+        { questionId: 11, points: 4 },
+        { questionId: 12, points: 3 }
       ],
       custom: { points: 3, comment: 'Geht so' }
     }
