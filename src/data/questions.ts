@@ -6,7 +6,7 @@ export const CATEGORY_META: Record<
 > = {
   collaboration: {
     label: 'Zusammenarbeit & Vertrauen',
-    description: 'Abteilungsübergreifendes Miteinander, Vertrauen & Team-Support',
+    description: 'OE-übergreifendes Miteinander, Vertrauen & Team-Support'
     color: '#000000'
   },
   culture: {
@@ -26,7 +26,7 @@ export const CATEGORY_META: Record<
   },
   mission: {
     label: 'Strategie & Zukunft',
-    description: 'Strategische Ausrichtung und Zukunftsfähigkeit der Abteilung',
+    description: 'Strategische Ausrichtung und Zukunftsfähigkeit unserer OE (I/FI-R8)'
     color: '#777777'
   },
   workload: {
@@ -68,10 +68,10 @@ export const QUESTIONS_POOL: Question[] = [
   },
   {
     id: 2,
-    title: 'Wie zufrieden bist du mit der Zusammenarbeit innerhalb der Abteilung?',
+    title: 'Wie zufrieden bist du mit der Zusammenarbeit innerhalb unserer OE (I/FI-R8)?'
     category: 'collaboration',
     categoryLabel: 'Zusammenarbeit & Vertrauen',
-    tag: 'Abteilungs-Zusammenarbeit',
+    tag: 'OE-Zusammenarbeit'
     options: [
       { text: 'Sehr zufrieden – nahtlose Abstimmung und starkes Miteinander', points: 5 },
       { text: 'Zufrieden – konstruktive Zusammenarbeit über Teamgrenzen hinweg', points: 4 },
@@ -166,7 +166,7 @@ export const QUESTIONS_POOL: Question[] = [
   },
   {
     id: 9,
-    title: 'Wie zufrieden bist du mit dem Informationsfluss und der Transparenz innerhalb der Abteilung?',
+    title: 'Wie zufrieden bist du mit dem Informationsfluss und der Transparenz innerhalb unserer OE (I/FI-R8)?'
     category: 'culture',
     categoryLabel: 'Zufriedenheit & Transparenz',
     tag: 'Transparenz & Infos',
@@ -208,7 +208,7 @@ export const QUESTIONS_POOL: Question[] = [
   },
   {
     id: 12,
-    title: 'Wie zufrieden bist du mit der strategischen Ausrichtung und Zukunftsfähigkeit unserer Abteilung?',
+    title: 'Wie zufrieden bist du mit der strategischen Ausrichtung und Zukunftsfähigkeit unserer OE (I/FI-R8)?'
     category: 'mission',
     categoryLabel: 'Strategie & Zukunft',
     tag: 'Strategie & Zukunft',

@@ -1,6 +1,6 @@
 # AUDI IT Team Pulse – Anonymes Stimmungsbild
 
-Ein webbasiertes, 100% datenschutzkonformes und frontend-only Werkzeug für AUDI IT-Abteilungen. Entwickler und Mitarbeiter bewerten ihre Arbeitswoche anonym anhand von 6 zufällig ausgewählten IT-Fragen (aus einem Pool von 20 Fragen). Das Ergebnis wird durch einen wöchentlichen, geheimen Algorithmus in eine codierte Zahl (z. B. `237-R824-543542`) transformiert.
+Ein webbasiertes, 100% datenschutzkonformes und frontend-only Werkzeug für unsere OE (I/FI-R8). Entwickler und Mitarbeiter bewerten ihre Arbeitswoche anonym anhand von 6 zufällig ausgewählten IT-Fragen (aus einem Pool von 20 Fragen). Das Ergebnis wird durch einen wöchentlichen, geheimen Algorithmus in eine codierte Zahl (z. B. `237-R824-543542`) transformiert.
 
 In der wöchentlichen Teamrunde / Retrospektive werden die Codes aggregiert, decodiert und in einem Audi-Virtual-Cockpit-inspirierten Dashboard visualisiert – ohne dass Rückschlüsse auf einzelne Personen möglich sind.
 
