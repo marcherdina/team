@@ -6,7 +6,7 @@ export const CATEGORY_META: Record<
 > = {
   collaboration: {
     label: 'Zusammenarbeit & Vertrauen',
-    description: 'OE-übergreifendes Miteinander, Vertrauen & Team-Support'
+    description: 'OE-übergreifendes Miteinander, Vertrauen & Team-Support',
     color: '#000000'
   },
   culture: {
@@ -26,7 +26,7 @@ export const CATEGORY_META: Record<
   },
   mission: {
     label: 'Strategie & Zukunft',
-    description: 'Strategische Ausrichtung und Zukunftsfähigkeit unserer OE (I/FI-R8)'
+    description: 'Strategische Ausrichtung und Zukunftsfähigkeit unserer OE (I/FI-R8)',
     color: '#777777'
   },
   workload: {
